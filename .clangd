@@ -1,0 +1,31 @@
+If:
+  PathMatch: .*
+CompileFlags:
+  Add:
+    - -IC:/repos/pinky_compiler/src
+    - -IC:/repos/pinky_compiler
+    - -include=src/includes.hpp
+    - -Wno-unused
+    - -Wno-undefined-internal
+    - -Wno-c99-designator
+    - --target=x86_64-pc-windows-msvc
+    - -DOS_WINDOWS
+    - -include=src/includes.hpp
+
+Index:
+  Background: Build
+  StandardLibrary: true
+
+Diagnostics:
+  UnusedIncludes: None
+  Suppress: ["redefinition_different_kind", "too_many_args_in_macro_invoc"]
+  ClangTidy:
+    FastCheckFilter: Strict
+    Add: ["clang-analyzer-deadcode.*", "misc-definitions-in-headers"]
+---
+If:
+  PathMatch: (third_party/.*|os_core/linux/.*|http/linux/.*)
+Diagnostics:
+  Suppress: "*"
+CompileFlags:
+  Add: -ferror-limit=0

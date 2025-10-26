@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "C:/repos/pinky_compiler",
+    "command": "clang++ /IC:/repos/pinky_compiler /FIsrc/includes.hpp /MD src/main.cpp /W0 /std:c++20 /wd4201 /EHsc /Z7  /I. /DBUILD_CONSOLE_INTERFACE",
+    "file": "src/main.cpp"
+  }
+]
